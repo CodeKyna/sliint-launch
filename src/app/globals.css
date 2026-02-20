@@ -1,26 +1,189 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #010805;
+  --foreground: #f8f9fa;
+  --accent-gold: #c5a021;
+  --accent-gold-soft: rgba(197, 160, 33, 0.1);
+  --nature-green: #0a261c;
+  --sandalwood: #b88a44;
+  --glass: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.1);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-gold: var(--accent-gold);
+  --color-green-nature: var(--nature-green);
+  --color-sandalwood: var(--sandalwood);
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Playfair Display', serif;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-panel-refined {
+  background: var(--glass);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.6);
+}
+
+.text-gradient-majestic {
+  background: linear-gradient(to bottom, #fcfcfc 0%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes slowPan {
+  from { transform: scale(1) translate(0, 0); opacity: 0.6; }
+  to { transform: scale(1.1) translate(-1.5%, -1.5%); opacity: 0.8; }
+}
+
+@keyframes revealSlow {
+  from { opacity: 0; transform: translateY(60px); filter: blur(20px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.animate-reveal-slow {
+  animation: revealSlow 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slow-pan {
+  animation: slowPan 60s linear infinite alternate;
+}
+
+/* Grand Ambient Animations */
+@keyframes flareSweep {
+  0% { transform: translateX(-150%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 0.15; }
+  80% { opacity: 0.15; }
+  100% { transform: translateX(150%) skewX(-20deg); opacity: 0; }
+}
+
+.animate-flare {
+  animation: flareSweep 12s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes glowDrift {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+  33% { transform: translate(5%, 5%) scale(1.1); opacity: 0.5; }
+  66% { transform: translate(-3%, 7%) scale(0.9); opacity: 0.4; }
+  100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+}
+
+.animate-glow-drift {
+  animation: glowDrift var(--duration, 20s) ease-in-out infinite;
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  30% { transform: translate(-10%, 5%); }
+  50% { transform: translate(10%, 10%); }
+  70% { transform: translate(5%, -5%); }
+  90% { transform: translate(-5%, 5%); }
+}
+
+.noise-texture {
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 5;
+  animation: grain 8s steps(10) infinite;
+}
+
+/* Countdown & Ceremony Animations */
+@keyframes countdownStep {
+  0% { transform: scale(0.5); opacity: 0; filter: blur(20px); }
+  30% { transform: scale(1.1); opacity: 1; filter: blur(0px); }
+  70% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  100% { transform: scale(1.5); opacity: 0; filter: blur(40px); }
+}
+
+.animate-countdown {
+  animation: countdownStep 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes launchTextReveal {
+  0% { opacity: 0; transform: scale(0.9) translateY(20px); filter: blur(10px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0px); }
+}
+
+.animate-launch-text {
+  animation: launchTextReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Lively Background Effects */
+@keyframes floatParticle {
+  0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+  20% { opacity: 0.2; }
+  80% { opacity: 0.2; }
+  100% { transform: translateY(-100vh) translateX(50px) rotate(360deg); opacity: 0; }
+}
+
+.animate-float {
+  animation: floatParticle var(--duration, 20s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes heartbeat-soft {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.05); opacity: 0.5; }
+}
+
+.animate-heartbeat-soft {
+  animation: heartbeat-soft 6s ease-in-out infinite;
+}
+
+@keyframes logoZoomIn {
+  0% { transform: scale(0.3) translateY(40px); opacity: 0; filter: blur(40px); }
+  100% { transform: scale(1) translateY(0); opacity: 1; filter: blur(0px); }
+}
+
+@keyframes logoZoomOut {
+  0% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  100% { transform: scale(1.2); opacity: 0; filter: blur(60px); }
+}
+
+.animate-logo-in {
+  animation: logoZoomIn 2s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+.animate-logo-out {
+  animation: logoZoomOut 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes music-bar {
+  0%, 100% { height: 4px; }
+  50% { height: 20px; }
+}
+
+.animate-music-bar {
+  animation: music-bar 1s ease-in-out infinite;
+}
+
+.page-transition {
+  animation: fadeScale 1.5s ease-out forwards;
+}
+
+@keyframes fadeScale {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
 }
