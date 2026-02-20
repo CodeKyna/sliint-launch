@@ -14,9 +14,38 @@ export default function Home() {
   const [particles, setParticles] = useState<
     { left: string; duration: string; delay: string }[]
   >([]);
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const launchAudioRef = useRef<HTMLAudioElement | null>(null);
   const ambientAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  // Sri Lankan Tourism Places Slideshow
+  const sriLankanPlaces = [
+    {
+      url: "https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=2600&auto=format&fit=crop",
+      alt: "Sigiriya Rock Fortress",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1588612143465-a489146ec78c?q=80&w=2600&auto=format&fit=crop",
+      alt: "Ancient Temple",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1548013146-72479768bada?q=80&w=2600&auto=format&fit=crop",
+      alt: "Tea Plantations",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1609137144813-7d9921338f24?q=80&w=2600&auto=format&fit=crop",
+      alt: "Tropical Beach",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1577717903315-1691ae25ab3f?q=80&w=2600&auto=format&fit=crop",
+      alt: "Buddhist Temple",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1594907874578-7b3e0c2d8f11?q=80&w=2600&auto=format&fit=crop",
+      alt: "Wildlife Safari",
+    },
+  ];
 
   useEffect(() => {
     // Generate particles on client start
@@ -40,6 +69,17 @@ export default function Home() {
     window.addEventListener("keydown", handleKeyPress);
     return () => window.removeEventListener("keydown", handleKeyPress);
   }, [hasInteracted, isRedirecting]);
+
+  // Slideshow auto-advance effect
+  useEffect(() => {
+    if (isRedirecting) return;
+
+    const slideInterval = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % sriLankanPlaces.length);
+    }, 8000); // Change slide every 8 seconds
+
+    return () => clearInterval(slideInterval);
+  }, [isRedirecting, sriLankanPlaces.length]);
 
   const handleFirstInteraction = () => {
     if (hasInteracted || isRedirecting) return;
@@ -184,17 +224,26 @@ export default function Home() {
         ))}
       </div>
 
-      {/* Background - Nature Base */}
+      {/* Background - Sri Lankan Tourism Slideshow */}
       <div className="absolute inset-0 z-0 text-[0px]">
-        <Image
-          src="https://images.unsplash.com/photo-1588612143465-a489146ec78c?q=80&w=2600&auto=format&fit=crop"
-          alt="Ancient Sri Lanka Nature"
-          fill
-          className={`object-cover animate-slow-pan transition-all duration-[5000ms] ease-in-out ${isRedirecting ? "scale-[2.5] blur-3xl opacity-10" : "scale-100 opacity-50"}`}
-          priority
-          unoptimized
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#010805] via-transparent to-[#010805] z-10" />
+        {sriLankanPlaces.map((place, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 transition-opacity duration-[3000ms] ease-in-out ${currentSlide === index ? "opacity-100" : "opacity-0"}`}
+          >
+            <Image
+              src={place.url}
+              alt={place.alt}
+              fill
+              className={`object-cover animate-slow-pan ${isRedirecting ? "scale-[2.5] blur-3xl" : "scale-100"}`}
+              priority={index === 0}
+              unoptimized
+            />
+          </div>
+        ))}
+        {/* Darker overlay for more subtle background */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#010805] via-[#010805]/70 to-[#010805] z-10" />
+        <div className="absolute inset-0 bg-black/40 z-10" />
       </div>
 
       {/* Ambient Sound Toggle */}
