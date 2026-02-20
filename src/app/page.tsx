@@ -271,32 +271,68 @@ export default function Home() {
       <div
         className={`relative z-20 flex flex-col items-center text-center px-6 max-w-6xl transition-all duration-[1500ms] ease-in-out ${isRedirecting ? "opacity-0 scale-90 translate-y-20" : "opacity-100 scale-100"}`}
       >
+        {/* Dynamic Spotlight Effects */}
+        {!isRedirecting && (
+          <>
+            <div className="absolute top-[-200px] left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-radial from-gold/15 via-gold/5 to-transparent rounded-full blur-3xl animate-spotlight-pulse pointer-events-none" />
+            <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-gradient-radial from-gold/10 to-transparent rounded-full blur-2xl animate-light-drift-left pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-gradient-radial from-sandalwood/10 to-transparent rounded-full blur-2xl animate-light-drift-right pointer-events-none" />
+
+            {/* Animated Light Rays */}
+            <div className="absolute inset-0 pointer-events-none overflow-hidden">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-[600px] bg-gradient-to-b from-transparent via-gold/20 to-transparent rotate-[-15deg] animate-ray-1" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-[600px] bg-gradient-to-b from-transparent via-gold/15 to-transparent rotate-[15deg] animate-ray-2" />
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[2px] h-[500px] bg-gradient-to-b from-transparent via-sandalwood/10 to-transparent rotate-[0deg] animate-ray-3" />
+            </div>
+          </>
+        )}
+
         <div
           className="mb-10 animate-reveal-slow opacity-0"
           style={{ animationDelay: "300ms" }}
         >
-          <h2 className="text-gold/50 text-sm md:text-base font-medium tracking-[0.6em] uppercase mb-4 animate-heartbeat-soft">
-            Ayubowan
+          <h2 className="text-gold/50 text-sm md:text-base font-medium tracking-[0.6em] uppercase mb-4 animate-heartbeat-soft relative">
+            <span className="relative z-10">Ayubowan</span>
+            <div className="absolute inset-0 blur-xl bg-gold/30 animate-text-glow" />
           </h2>
           <div className="w-16 h-[1px] bg-gold/20 mx-auto" />
         </div>
 
         <div
-          className="space-y-12 animate-reveal-slow opacity-0"
+          className="space-y-12 animate-reveal-slow opacity-0 relative"
           style={{ animationDelay: "600ms" }}
         >
-          <h1 className="text-6xl md:text-[10rem] font-serif font-black tracking-tight text-gradient-majestic leading-[0.85]">
-            SLINTGL
+          {/* Floating Light Particles around Title */}
+          {!isRedirecting && (
+            <>
+              <div className="absolute -left-20 top-10 w-3 h-3 bg-gold/40 rounded-full blur-sm animate-float-particle-1" />
+              <div className="absolute -right-16 top-20 w-2 h-2 bg-gold/30 rounded-full blur-sm animate-float-particle-2" />
+              <div className="absolute left-10 -top-10 w-2 h-2 bg-sandalwood/40 rounded-full blur-sm animate-float-particle-3" />
+              <div className="absolute right-10 top-0 w-3 h-3 bg-gold/20 rounded-full blur-sm animate-float-particle-4" />
+            </>
+          )}
+
+          <h1 className="text-6xl md:text-[10rem] font-serif font-black tracking-tight text-gradient-majestic leading-[0.85] relative group transition-all duration-700 hover:scale-105">
+            <span className="relative z-10 inline-block animate-shimmer-text">
+              SLINTGL
+            </span>
+            {/* Glowing Edge Effect */}
+            <div className="absolute inset-0 blur-2xl bg-gradient-to-b from-gold/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
           </h1>
           <div className="space-y-6">
-            <p className="text-zinc-400 text-lg md:text-xl font-light tracking-[0.3em] max-w-4xl mx-auto uppercase">
-              Sri Lanka Institute of <br />
-              National Tourist Guide Lecturers
-            </p>
-            <div className="h-[2px] w-24 bg-sandalwood/10 mx-auto rounded-full" />
-            <p className="text-zinc-500 text-xs md:text-sm font-light italic tracking-[0.4em] leading-relaxed uppercase">
+            <div className="text-zinc-400 text-lg md:text-xl font-light tracking-[0.3em] max-w-4xl mx-auto uppercase relative group">
+              <span className="relative z-10 transition-colors duration-500 group-hover:text-zinc-300">
+                Sri Lanka Institute of <br />
+                National Tourist Guide Lecturers
+              </span>
+              <div className="absolute inset-0 blur-lg bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            </div>
+            <div className="h-[2px] w-24 bg-sandalwood/10 mx-auto rounded-full relative overflow-hidden">
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/50 to-transparent animate-shimmer-line" />
+            </div>
+            <div className="text-zinc-500 text-xs md:text-sm font-light italic tracking-[0.4em] leading-relaxed uppercase">
               Establishing a legacy of excellence in global tourism.
-            </p>
+            </div>
           </div>
         </div>
 
@@ -308,15 +344,30 @@ export default function Home() {
             handleRedirect();
           }}
         >
+          {/* Pulsing Aura Effect */}
+          <div className="absolute inset-0 -m-8 rounded-full bg-gradient-radial from-gold/10 to-transparent blur-2xl opacity-0 group-hover:opacity-100 animate-pulse-aura transition-all duration-700" />
+
           <div className="flex flex-col items-center gap-6">
             <div className="relative px-20 py-7 overflow-hidden rounded-full border border-gold/20 group-hover:border-gold/50 group-hover:shadow-[0_0_60px_rgba(197,160,33,0.1)] transition-all duration-700">
+              {/* Animated Sweep Light */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
               <div className="absolute inset-0 bg-gold/5 backdrop-blur-md group-hover:bg-gold/10 transition-all duration-700" />
-              <span className="relative z-10 text-gold text-xs md:text-sm font-bold tracking-[1em] uppercase inline-block transition-transform group-hover:scale-105 ml-[1em]">
+
+              {/* Corner Lights */}
+              <div className="absolute top-0 left-0 w-2 h-2 bg-gold/0 group-hover:bg-gold/60 rounded-full transition-all duration-500 blur-sm" />
+              <div className="absolute top-0 right-0 w-2 h-2 bg-gold/0 group-hover:bg-gold/60 rounded-full transition-all duration-500 delay-100 blur-sm" />
+              <div className="absolute bottom-0 left-0 w-2 h-2 bg-gold/0 group-hover:bg-gold/60 rounded-full transition-all duration-500 delay-200 blur-sm" />
+              <div className="absolute bottom-0 right-0 w-2 h-2 bg-gold/0 group-hover:bg-gold/60 rounded-full transition-all duration-500 delay-300 blur-sm" />
+
+              <span className="relative z-10 text-gold text-xs md:text-sm font-bold tracking-[1em] uppercase inline-block transition-transform group-hover:scale-105 ml-[1em] drop-shadow-[0_0_10px_rgba(197,160,33,0)] group-hover:drop-shadow-[0_0_20px_rgba(197,160,33,0.6)]">
                 Enter Gateway
               </span>
             </div>
-            <span className="text-zinc-600 text-[9px] tracking-[0.6em] uppercase group-hover:text-zinc-300 transition-colors">
-              press enter to ceremonial launch
+            <span className="text-zinc-600 text-[9px] tracking-[0.6em] uppercase group-hover:text-zinc-300 transition-colors relative">
+              <span className="relative z-10">
+                press enter to ceremonial launch
+              </span>
+              <div className="absolute inset-0 blur-md bg-gold/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </span>
           </div>
         </div>
